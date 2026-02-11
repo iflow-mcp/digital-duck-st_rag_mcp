@@ -17,7 +17,7 @@ def calculator(operation: str, num1: float, num2: float) -> dict:
     Supports: add, subtract, multiply, divide, power
     """
     logging.info(f"Calculator called: {operation} {num1} {num2}")
-    
+
     try:
         if operation == "add":
             result = num1 + num2
@@ -35,7 +35,7 @@ def calculator(operation: str, num1: float, num2: float) -> dict:
             result = pow(num1, num2)
         else:
             return {"error": f"Unsupported operation: {operation}. Use: add, subtract, multiply, divide, power"}
-        
+
         return {
             "operation": operation,
             "num1": num1,
@@ -51,7 +51,7 @@ def calculator(operation: str, num1: float, num2: float) -> dict:
 def trig(operation: str, num1: float, unit: str) -> dict:
     """
     Performs trigonometric operations, with input/output angle (in unit of degree or radian).
-    Supports: both regular operations (such as sine, cosine, tangent) 
+    Supports: both regular operations (such as sine, cosine, tangent)
         and inverse operations (such as inverse sine or arc sine, inverse cosine or arc cosine, inverse tangent or arc tangent)
     """
     logging.info(f"Trig called: {operation} {num1} in {unit}")
@@ -82,7 +82,7 @@ def trig(operation: str, num1: float, unit: str) -> dict:
                 result =  math.degrees(result)
         else:
             return {"error": f"Unsupported operation: {operation}. Use: sine, cosine, tangent, arc sine, arc cosine, arc tangent"}
-        
+
         return {
             "operation": operation,
             "num1": num1,
@@ -103,14 +103,14 @@ def stock_quote(ticker: str) -> dict:
     Example: AAPL, GOOGL, MSFT, TSLA
     """
     logging.info(f"Stock quote requested for: {ticker}")
-    
+
     try:
         ticker_data = yf.Ticker(ticker.upper())
         info = ticker_data.info
-        
+
         # Get current price - try multiple fields
         current_price = info.get('currentPrice') or info.get('regularMarketPrice') or info.get('previousClose')
-        
+
         # Fallback to recent historical data
         if current_price is None:
             try:
@@ -119,13 +119,13 @@ def stock_quote(ticker: str) -> dict:
                     current_price = float(hist['Close'].iloc[-1])
             except Exception:
                 pass
-        
+
         if current_price is None:
             return {
                 "ticker": ticker.upper(),
                 "error": f"Could not retrieve price data for {ticker}. Ticker may be invalid."
             }
-        
+
         return {
             "ticker": ticker.upper(),
             "current_price": round(float(current_price), 2),
@@ -137,7 +137,7 @@ def stock_quote(ticker: str) -> dict:
             "day_high": info.get('dayHigh'),
             "day_low": info.get('dayLow')
         }
-        
+
     except Exception as e:
         logging.error(f"Yahoo Finance error for {ticker}: {e}")
         return {
@@ -194,12 +194,13 @@ def stock_info(ticker: str) -> str:
         return f"Stock ticker: {ticker.upper()}"
 
 # --- Main execution block ---
-if __name__ == "__main__":
+def main():
+    """Entry point for the MCP server."""
     logging.info("Starting MCP Server with FastMCP...")
     print("🚀 MCP Server Starting...")
     print("📊 Available tools:")
-    print("   • calculator - Perform arithmetic operations") 
-    print("   • trig - Perform Trigonometric operations") 
+    print("   • calculator - Perform arithmetic operations")
+    print("   • trig - Perform Trigonometric operations")
     print("   • stock_quote - Get stock price data")
     print("   • health - Server health check")
     print("   • echo - Echo messages for testing")
@@ -207,6 +208,9 @@ if __name__ == "__main__":
     print("   • info://server - Server information")
     print("   • stock://{ticker} - Stock information")
     print("✅ Server ready! Starting on default port...")
-    
+
     # Run the server using FastMCP's built-in method
     mcp.run()
+
+if __name__ == "__main__":
+    main()

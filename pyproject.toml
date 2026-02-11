@@ -1,0 +1,26 @@
+[project]
+name = "iflow-mcp_digital-duck-st_rag_mcp"
+version = "0.1.0"
+description = "RAG MCP Server with calculator, trigonometric, and stock quote tools"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "nest-asyncio",
+    "fastmcp[server]",
+    "uvicorn",
+    "requests",
+    "yfinance",
+    "google-generativeai",
+    "openai",
+    "anthropic",
+    "streamlit",
+    "sentence-transformers",
+    "scikit-learn",
+]
+
+[project.scripts]
+st_rag_mcp = "src.mcp_server:main"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
